@@ -1,0 +1,71 @@
+research_gifts:
+  description: >
+    Search for gift ideas for a {age} year old {gender} who is interested in {interests}.
+    The budget is {budget} INR.
+
+    Use the Multi Site Search tool to search across all major e-commerce sites at once,
+    OR use the Site Search tool to search individual sites one by one.
+
+    Available sites: amazon.in, flipkart.com, firstcry.com, myntra.com, hamleys.in,
+    toysrus.co.in, crossword.in
+
+    Try multiple search queries combining the child's age, interests, and gift keywords.
+    For example:
+    - "{interests} toys for {age} year old {gender} under {budget}"
+    - "gift for {age} year old {gender} {interests}"
+    - "educational {interests} toy {age} years"
+
+    Collect products including:
+    - Product name/title
+    - Price (if visible in search results)
+    - Direct product URL/link
+    - Which website it's from
+    - Brief description
+  expected_output: >
+    A structured list of 20-30 gift options from across multiple sites, with product name,
+    price, source website, direct product URL, and a brief description for each.
+
+curate_recommendations:
+  description: >
+    Review the gift research results and create a final curated recommendation list
+    that is easy to read and has clickable links to each product.
+
+    Consider:
+    - Age appropriateness for a {age} year old
+    - Relevance to interests: {interests}
+    - Budget fit: under {budget} INR
+    - Variety (mix of categories like toys, books, games, educational items, clothing)
+    - Variety of websites (don't recommend all from one site)
+    - Value for money
+
+    Remove duplicates, filter out irrelevant results, and rank the remaining items
+    by how well they match the child's profile.
+  expected_output: >
+    A beautifully formatted recommendation list like this:
+
+    =========================================
+    🎁 GIFT RECOMMENDATIONS
+    For a {age} year old {gender} | Interests: {interests} | Budget: ₹{budget}
+    =========================================
+
+    1. **Product Name**
+       💰 Price: ₹XXX
+       🛒 Site: Amazon / Flipkart / etc.
+       🔗 Link: https://actual-product-url
+       ✅ Why: One line explaining why this is perfect for the child
+
+    2. **Product Name**
+       ...
+
+    (List 8-10 top recommendations)
+
+    -----------------------------------------
+    🏷️ HONOURABLE MENTIONS
+    -----------------------------------------
+    - Product Name (₹XXX) - Site - Link
+    - Product Name (₹XXX) - Site - Link
+
+    -----------------------------------------
+    💡 TIPS
+    -----------------------------------------
+    Brief shopping tips like "Check for combo offers" or "Compare prices across sites"
